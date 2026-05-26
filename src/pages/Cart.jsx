@@ -1,5 +1,6 @@
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import { useNavigate } from "react-router-dom";
 
 import {
   useDispatch,
@@ -17,7 +18,7 @@ import { FaMinus } from "react-icons/fa6";
 import { FaTrash } from "react-icons/fa";
 
 const Cart = () => {
-
+const navigate = useNavigate();
   const dispatch = useDispatch();
 
   const cartItems = useSelector(
@@ -49,6 +50,7 @@ const Cart = () => {
     flex-col
     bg-black
     text-white
+    menu-login
     "
     >
 
@@ -60,11 +62,13 @@ const Cart = () => {
       px-4
       md:px-10
       py-10
+      menu-login
+      
       "
       >
 
         {/* HEADING */}
-
+<div className="md:w-[200px] text-center  ">
         <h1
         className="
         text-3xl
@@ -75,6 +79,7 @@ const Cart = () => {
         >
           Cart Items
         </h1>
+        </div>
 
         {
           cartItems.length === 0
@@ -112,21 +117,26 @@ const Cart = () => {
             >
 
               {/* LEFT SIDE */}
+<div className="w-full flex justify-center items-center  ">
 
               <div
               className="
-              flex-1
-              space-y-5
+             
+             
+              w-[96%]
+              
+              
               "
               >
 
                 {
                   cartItems.map((item) => (
-
+                    
                     <div
                     key={item.id}
                     className="
-                    bg-zinc-900
+                    
+                    
                     rounded-2xl
                     p-4
                     flex
@@ -154,8 +164,8 @@ const Cart = () => {
                         src={item.image}
                         alt=""
                         className="
-                        h-24
-                        w-24
+                        h-20
+                        w-20
                         object-cover
                         rounded-xl
                         "
@@ -165,6 +175,7 @@ const Cart = () => {
                         className="
                         text-center
                         sm:text-left
+                        
                         "
                         >
 
@@ -308,24 +319,34 @@ const Cart = () => {
                       </div>
 
                     </div>
+                  
 
                   ))
                 }
 
               </div>
+              </div>
 
+     
+     
               {/* RIGHT SIDE */}
+
+
+
+<div className="  md:w-[400px]">
 
               <div
               className="
-              w-full
-              lg:w-[350px]
-              bg-zinc-900
+             
+              lg:w-[300px]
+
               rounded-2xl
               p-6
               h-fit
               sticky
               top-24
+              
+             
               "
               >
 
@@ -391,22 +412,23 @@ const Cart = () => {
 
                 {/* PAY NOW BUTTON */}
 
-                <button
-                className="
-                w-full
-                mt-8
-                bg-orange-500
-                hover:bg-orange-600
-                duration-300
-                py-4
-                rounded-xl
-                text-lg
-                font-bold
-                "
-                >
-                  Pay Now
-                </button>
-
+            <button
+onClick={() => navigate("/checkout")}
+className="
+w-full
+mt-8
+bg-orange-500
+hover:bg-orange-600
+duration-300
+py-4
+rounded-xl
+text-lg
+font-bold
+"
+>
+  Pay Now
+</button>
+              </div>
               </div>
 
             </div>

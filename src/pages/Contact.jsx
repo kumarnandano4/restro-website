@@ -79,7 +79,7 @@ const Contact = () => {
 
         .tf-input {
           width: 100%;
-          background: #111;
+          background:#3D0A0A;
           border: 1px solid #2a2a2a;
           border-radius: 14px;
           padding: 14px 18px;
@@ -121,7 +121,7 @@ const Contact = () => {
       `}</style>
 
       <div
-        className="min-h-screen bg-[#0a0a0a] text-white overflow-x-hidden"
+        className="min-h-screen bg-[#3D0A0A] text-white overflow-x-hidden"
         style={{ fontFamily: "'DM Sans', sans-serif" }}
       >
 
@@ -136,7 +136,7 @@ const Contact = () => {
             className="absolute inset-0 bg-cover bg-center"
             style={{ backgroundImage: "url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1600&auto=format&fit=crop')" }}
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/70 to-[#0a0a0a]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/70 to-[#3D0A0A]" />
 
           {/* Orange glow orb */}
           <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full pointer-events-none"
@@ -224,39 +224,40 @@ const Contact = () => {
         </section>
         </div>
 
+<div className=" h-[20px]"></div>
         {/* ══════════════════════════════
             MAIN CONTENT — FORM + MAP
         ══════════════════════════════ */}
         <div >
 
         </div>
-        <section className="px-4 sm:px-8 md:px-16 pb-20  mx-auto h-screen  md:flex items-center justify-center" >
+        <section className="px-4 sm:px-8 md:px-16 pb-20  mx-auto h-screen  md:flex items-center justify-center " >
           <div className=" ">
           <div className="md:w-[90%] flex justify-center items-center">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-8 ">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-8">
 
             {/* ── LEFT: BOOKING FORM ── */}
-
+<div className="  flex justify-center border shadow-2xl border-[#080606] rounded-3xl">
             <motion.div
               variants={fadeLeft}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.1 }}
-              className="bg-[#111] border border-[#1e1e1e] rounded-3xl p-6 sm:p-8 md:p-10"
+              className=" w-[92%] rounded-3xl p-6 sm:p-8 md:p-10  "
             >
 
             
 
               {/* Form heading */}
               <div className="h-[40px] flex items-center ">
-              <p className="text-orange-500 text-[10px] sm:text-xs font-semibold tracking-[4px] uppercase mb-2  w-50 flex justify-center  ">
+              <p className="text-[#E8B84B] text-[10px] sm:text-xs font-semibold tracking-[4px] uppercase mb-2  w-50 flex justify-center  ">
                 Book A Table
               </p>
               </div>
 
               <div className="w-12 h-[3px] rounded-sm bg-gradient-to-r from-orange-500 to-red-600 mb-5" />
               <h2
-                className="text-2xl sm:text-3xl md:text-4xl font-black leading-tight mb-8"
+                className="text-2xl sm:text-3xl md:text-4xl font-black leading-tight mb-8 text-center"
                 style={{ fontFamily: "'Playfair Display', serif" }}
               >
                 Make A Reservation
@@ -293,14 +294,16 @@ const Contact = () => {
 
                   {/* Row 1: Name + Phone */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label className="tf-label">Your Name</label>
+                    <div className=" ">
+                    <div className="">
+                      <label className="tf-label  ">Your Name</label>
                       <input
                         className="tf-input"
                         name="name" type="text" placeholder="Rahul Sharma"
                         value={form.name} onChange={handleChange} required
                       />
                     </div>
+                     </div>
                     <div>
                       <label className="tf-label">Phone Number</label>
                       <input
@@ -363,7 +366,7 @@ const Contact = () => {
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.97 }}
                     disabled={loading}
-                    className="w-full py-4 rounded-2xl bg-gradient-to-r from-orange-500 to-red-600 text-white font-semibold text-sm tracking-wide border-none cursor-pointer transition-all duration-200 hover:shadow-[0_12px_32px_rgba(249,115,22,0.4)] disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-3"
+                    className="w-full py-4 rounded-2xl bg-gradient-to-r from-[] to-red-600 text-white font-semibold text-sm tracking-wide border-none cursor-pointer transition-all duration-200 hover:shadow-[0_12px_32px_rgba(249,115,22,0.4)] disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-3"
                   >
                     {loading ? (
                       <>
@@ -378,6 +381,7 @@ const Contact = () => {
                 </form>
               )}
             </motion.div>
+            </div>
 
             {/* ── RIGHT: MAP + SOCIAL + QUICK CONTACT ── */}
             <motion.div
@@ -422,31 +426,7 @@ const Contact = () => {
               </div>
 
               {/* SOCIAL SECTION */}
-              <div className="bg-[#111] border border-[#1e1e1e] rounded-3xl p-6 sm:p-8">
-                <p className="text-orange-500 text-[10px] font-semibold tracking-[4px] uppercase mb-2">Follow Us</p>
-                <div className="w-10 h-[3px] bg-gradient-to-r from-orange-500 to-red-600 rounded-sm mb-5" />
-                <h3
-                  className="text-xl sm:text-2xl font-black mb-2"
-                  style={{ fontFamily: "'Playfair Display', serif" }}
-                >Stay Connected</h3>
-                <p className="text-zinc-500 text-sm leading-relaxed mb-6">
-                  Follow us for daily specials, behind-the-scenes tandoor action, and exclusive offers.
-                </p>
-                <div className="grid grid-cols-2 gap-3">
-                  {socials.map((s, i) => (
-                    <motion.a
-                      key={i}
-                      href={s.href}
-                      whileHover={{ y: -3, borderColor: "rgba(249,115,22,0.6)" }}
-                      whileTap={{ scale: 0.96 }}
-                      className="flex items-center gap-2.5 px-4 py-3 bg-[#161616] border border-[#222] rounded-xl text-sm font-medium text-zinc-300 transition-colors"
-                    >
-                      <span className="text-lg">{s.icon}</span>
-                      {s.label}
-                    </motion.a>
-                  ))}
-                </div>
-              </div>
+            
 
               {/* TIMING HIGHLIGHT */}
               <motion.div
@@ -459,7 +439,7 @@ const Contact = () => {
                   <p className="text-white font-semibold text-base" style={{ fontFamily: "'Playfair Display', serif" }}>
                     11:00 AM – 11:00 PM
                   </p>
-                  <p className="text-zinc-500 text-xs mt-1">Last order at 10:30 PM · Dine-in & Takeaway</p>
+                  <p className="text-zinc-500 text-xs mt-1">Last order at 10:30 PM · </p>
                 </div>
               </motion.div>
 
@@ -467,6 +447,7 @@ const Contact = () => {
           </div>
           </div>
              </div>
+             <div className="h-[20px]"></div>
         </section>
 
       </div>

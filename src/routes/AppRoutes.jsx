@@ -12,6 +12,8 @@ import About from "../pages/About";
 import Contact from "../pages/Contact";
 import Login from "../pages/Login";
 import CreateAccount from "../pages/CreateAccount";
+import RetroSpecial from "../pages/RetroSpecial"
+import Checkout from "../pages/Checkout";
 
 const AppRoutes = () => {
 
@@ -27,9 +29,15 @@ element={<CreateAccount />}
 
         <Route path="/login" element={<Login />} />
 
+<Route path="/checkout" element={<Checkout />} />
+
         <Route
         path="/"
         element={<Home />}
+        />
+        <Route
+        path="/retrospecial"
+        element={<RetroSpecial/>}
         />
         <Route
         path="/about"

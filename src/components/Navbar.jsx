@@ -10,9 +10,10 @@ import { FaXmark } from "react-icons/fa6";
 import { FaSearch } from "react-icons/fa";
 import { FaLocationDot } from "react-icons/fa6";
 import { useEffect, useRef } from "react";
-import logo from "../assets/logo.png";
+import logo from "../assets/download.png";
 import { FaChevronDown } from "react-icons/fa6";
 import { setOptions, importLibrary } from "@googlemaps/js-api-loader";
+import comboData from "../data/combo";
 
 
 import { useState } from "react";
@@ -21,45 +22,7 @@ import { useState } from "react";
 const Navbar = () => {
   const searchRef = useRef();
 // google map
-const [location, setLocation] = useState("Patna");
-const [locationSuggestions, setLocationSuggestions] = useState([]);
-const [showLocationBox, setShowLocationBox] = useState(false);
-const fetchCities = async (value) => {
 
-  if (!value) {
-    setLocationSuggestions([]);
-    return;
-  }
-
-  try {
-
-    setOptions({
-      apiKey: import.meta.env.VITE_GOOGLE_MAPS_API,
-      version: "weekly",
-    });
-
-    const { AutocompleteSuggestion } =
-      await importLibrary("places");
-
-    const request = {
-      input: value,
-      includedRegionCodes: ["in"],
-    };
-
-    const { suggestions } =
-      await AutocompleteSuggestion.fetchAutocompleteSuggestions(request);
-
-    setLocationSuggestions(suggestions || []);
-
-  } catch (error) {
-
-    console.log(error);
-
-    setLocationSuggestions([]);
-
-  }
-
-};
 
 
 
@@ -73,6 +36,7 @@ const fetchCities = async (value) => {
   (total, item) => total + item.quantity,
   0
 );
+const [showRetroDropdown, setShowRetroDropdown] = useState(false);
 const [showDropdown, setShowDropdown] = useState(false);
 const [showSearch, setShowSearch] = useState(false);
 
@@ -84,13 +48,19 @@ const [showSearch, setShowSearch] = useState(false);
   const search = useSelector(
   (state)=> state.search.search
 );
-const filteredFood = foodData.filter((item)=>
 
+
+
+const allFood = [...foodData, ...comboData];
+
+const filteredFood = allFood.filter((item) =>
   item.name.toLowerCase().includes(
     search.toLowerCase()
   )
-
 );
+
+
+
 const clearSearch = ()=>{
 
 dispatch(setSearch(""));
@@ -107,22 +77,26 @@ setShowSearch(false);
       className="
       w-full
       h-[80px]
-      bg-black/90
+    bg-[#E8B84B]
       backdrop-blur-md
-      border-b
-      border-zinc-800
+     
+     shadow-2xl
       sticky
       top-0
       z-50
+      menu-login
       "
     >
 
       {/* INNER CONTAINER */}
+      
+      
 
       <div
         className="
-        max-w-[1400px]
+     
         h-full
+     
         mx-auto
         flex
         items-center
@@ -134,13 +108,13 @@ setShowSearch(false);
 
         {/* LEFT SIDE */}
 
-        <div className="flex items-center gap-10   md:w-[600px] md:justify-center  w-[170px] justify-center">
+        <div className="flex items-center  gap-4 md:w-[800px] md:justify-center  w-[170px] justify-center menu-login">
 
           {/* LOGO */}
 
           <Link to="/">
 
-           <img src={logo} alt="logo" className=" bg-gradient-to-r from-red-400 via-white   w-[80px]  md:w-[100px]   h-[40px] md:h-[60px] object-cover rounded-full shadow-2xl transition-all transform hover:scale-105" />
+           <img src={logo} alt="logo" className=" md:h-[100px]  h-[70px] object-cover rounded-full transition-all transform hover:scale-105" />
 
           </Link>
 
@@ -163,12 +137,14 @@ to="/"
 onClick={clearSearch}
 className="
   inline-block
+  text-[#6B1A1A]
   cursor-pointer
-  hover:text-orange-500
+  
   hover:scale-105
   transition-all
   duration-300
   font-[Poppins]
+ 
 
 "
 >
@@ -181,7 +157,7 @@ Home
 
               className="
              
-  hover:text-orange-500
+  text-[#6B1A1A]
   hover:scale-105
   transition-all
   duration-300
@@ -190,13 +166,50 @@ Home
               Menu
             </Link>
 
+
+        {/* ret4ro special */}
+
+
+
+
+<Link to="/retrospecial"
+className="text-[#6B1A1A]
+
+hover:scale-105
+w-[121px]
+transition-all
+duration-300
+
+gap-2
+ font-[Poppins]
+
+"
+>
+Retro-Special 
+
+
+</Link>
+
+
+
+
+
+
+
+
+
+
+
+        {/* ....end */}
+
             <Link
               to="/offers"
               onClick={clearSearch}
               className="
                inline-block
   cursor-pointer
-  hover:text-orange-500
+  
+  text-[#6B1A1A]
   hover:scale-105
   transition-all
   duration-300
@@ -209,11 +222,12 @@ Home
               to="/about"
               onClick={clearSearch}
               className="
-              hover:text-orange-500
+              text-[#6B1A1A]
               hover:scale-105
               transition-all
               duration-300
                font-[Poppins]
+               
               "
             >
               About
@@ -227,7 +241,6 @@ onMouseLeave={() => setShowDropdown(false)}
 
 <Link to="/contact"
 className="
-hover:text-orange-500
 hover:scale-105
 transition-all
 duration-300
@@ -235,6 +248,7 @@ flex
 items-center
 gap-2
  font-[Poppins]
+text-[#6B1A1A]
 "
 >
 Contact 
@@ -258,7 +272,7 @@ absolute
 top-[40px]
 left-0
 w-[230px]
-bg-zinc-900
+bg-[#3D0A0A]
 border
 border-zinc-800
 rounded-2xl
@@ -277,19 +291,7 @@ ${showDropdown
 `}
 >
 
-<Link
-to="/contact"
-className="
-px-4
-py-3
-rounded-xl
-hover:bg-orange-500
-hover:text-white
-duration-300
-"
->
-🍽 Table Reservation
-</Link>
+
 
 <Link
 to="/contact"
@@ -297,9 +299,10 @@ className="
 px-4
 py-3
 rounded-xl
-hover:bg-orange-500
+hover:bg-[#3D0A0A]
 hover:text-white
 duration-300
+menu-login
 "
 >
 📞 Customer Support
@@ -317,10 +320,11 @@ duration-300
 
         <div
           className="
-          hidden
-          md:flex
+          flex
           items-center
+        md:justify-between
           gap-5
+        md:w-[350px]
           "
         >
 
@@ -330,17 +334,18 @@ duration-300
 ref={searchRef}
 className="
 relative
-flex
+hidden
+md:flex
 items-center
             gap-2
-            bg-zinc-900
+            bg-[#6B1A1A]
             border
-            border-zinc-500
+            border-[#E8B84B]
             px-4
             py-2
             rounded-full
-            w-[200px]
-            h-[40px]
+            w-[400px]
+            h-[25px]
             "
           >
 
@@ -348,7 +353,7 @@ items-center
 
             <input         
 type="text"
-placeholder="Search food..."
+placeholder="Search Food..."
 value={search}
 onChange={(e)=>{
 dispatch(setSearch(e.target.value));
@@ -360,7 +365,7 @@ bg-transparent
 outline-none
 text-sm
 text-white
-placeholder:text-zinc-500
+placeholder:text-[#F5EDD6]
 w-[100px]
 "
 />
@@ -374,9 +379,9 @@ w-[100px]
     top-[55px]
     left-0
     w-full
-    bg-zinc-900
+    bg-[#6B1A1A]
     border
-    border-zinc-800
+    border-[#E8B84B]
     rounded-2xl
     p-3
     flex
@@ -397,17 +402,25 @@ w-[100px]
             <div
            key={item.id}
 
-onClick={()=>{
-navigate("/menu");
+onClick={() => {
+
+if(item.type === "retro"){
+  navigate("/retrospecial");
+}
+else{
+  navigate("/menu");
+}
+
 dispatch(setSearch(item.name));
 setShowSearch(false);
+
 }}
 
 className="
 flex
 items-center
 gap-3
-hover:bg-zinc-800
+hover:bg-[#6B1A1A]
 p-2
 rounded-xl
 cursor-pointer
@@ -454,145 +467,53 @@ duration-300
 
   )
 }
-
-
-
-
-
-
-             
+   
 
           </div>
 
-          {/* LOCATION */}
-<div
-className="
-hidden
-xl:flex
-relative
-items-center
-gap-2
-text-zinc-300
-"
->
-
-<FaLocationDot className="text-orange-500" />
-
-<input
-type="text"
-value={location}
-placeholder="Enter city..."
-onFocus={() => setShowLocationBox(true)}
-onChange={(e) => {
-  setLocation(e.target.value);
-  fetchCities(e.target.value);
-}}
-className="
-bg-transparent
-outline-none
-text-sm
-w-[150px]
-"
-/>
-
-{
-showLocationBox &&
-locationSuggestions &&
-locationSuggestions.length > 0 && (
-
-<div
-className="
-absolute
-top-[45px]
-left-0
-w-[250px]
-bg-zinc-900
-border
-border-zinc-700
-rounded-2xl
-p-2
-flex
-flex-col
-gap-2
-z-50
-max-h-[300px]
-overflow-y-auto
-"
->
-
-{
-locationSuggestions.map((item, index) => {
-
-const prediction = item.placePrediction;
-
-return (
-
-<div
-key={index}
-onClick={() => {
-  setLocation(prediction.text.toString());
-  setShowLocationBox(false);
-}}
-className="
-p-3
-rounded-xl
-cursor-pointer
-hover:bg-zinc-800
-duration-300
-text-sm
-"
->
-
-{prediction.text.toString()}
-
-</div>
-
-);
-
-})
-}
-
-</div>
-
-)
-}
-
-</div>
 
           {/* CART */}
 {totalCartItems > 0 && (
+
   <Link
     to="/cart"
-    className="relative transition-all duration-300 hover:scale-110"
+    className="relative transition-all duration-300 hover:scale-110 / md:w-[100px]  md:flex md:justify-center"
   >
     <FaShoppingCart
       size={24}
-      className="text-orange-500"
+      className="text-[#F5EDD6]"
+   
     />
+<div className="">
 
     <span className="
       absolute
       -top-2
-      -right-2
-      bg-gradient-to-r from-orange-500 to-red-500
-      text-white
+      -right-
+    bg-[#F5EDD6]
+      text-[#6B1A1A]
       text-xs
       h-5 w-5
       rounded-full
       flex items-center justify-center
       animate-bounce
+      
     ">
       {totalCartItems}
     </span>
+    </div>
   </Link>
 )}
 
+<div className="md:w-[200px] w-[60]  flex justify-center ">
+
 
 <Link to="/login">
-  <button className="px-5 py-2 text-sm rounded-full bg-gradient-to-r from-orange-500 to-red-500 text-white font-medium hover:scale-105 transition-all duration-300 w-[100px]">
+  <button className="font-bold px-5 py-2 md:h-[30px]  md:w-[60px] w-[50px] md:text-sm rounded-full  bg-[#F5EDD6] text-[#6B1A1A]  hover:scale-105 transition-all duration-300 ">
     Login
   </button>
 </Link>
+</div>
 
 
 
@@ -607,30 +528,7 @@ text-sm
         <div className="md:hidden flex justify-center gap-3">
 
 
-  <Link to="/login">
 
-<button
-className="
-px-5
-py-5
-text-sm
-rounded-full
-bg-gradient-to-r
-from-orange-500
-to-red-500
-text-white
-font-medium
-hover:scale-105
-transition-all
-duration-300
-cursor-pointer
-w-[40px]
-"
->
-Login
-</button>
-
-</Link>
 
 
 
@@ -719,14 +617,11 @@ Login
           items-center
           gap-6
           text-white
-         
           w-[80px]
           "
         >
 
           {/* SEARCH */}
-
-          
 
           <Link
             to="/"
@@ -751,6 +646,23 @@ Login
           >
             Menu
           </Link>
+
+          <Link to="/retrospecial"
+className="text-white
+
+hover:scale-105
+w-[45px]
+transition-all
+duration-300
+
+gap-2
+ font-[Poppins]
+
+"
+>
+Retro.Special 
+
+</Link>
 
           <Link
             to="/offers"
@@ -786,7 +698,7 @@ onMouseLeave={() => setShowDropdown(false)}
 to="/contact"
 onClick={() => setShowMenu(false)}
 className="
-hover:text-orange-500
+hover:text-[#3D0A0A]
 duration-300
 flex
 items-center
@@ -806,7 +718,6 @@ ${showDropdown ? "rotate-180" : ""}
 />
 </Link>
 </div>
-
 {/* DROPDOWN */}
 
 <div
@@ -815,7 +726,7 @@ absolute
 top-[40px]
 left-0
 w-[230px]
-bg-zinc-900
+bg-[#3D0A0A]
 border
 border-zinc-800
 rounded-2xl
@@ -834,19 +745,7 @@ ${showDropdown
 `}
 >
 
-<Link
-to="/contact"
-className="
-px-4
-py-3
-rounded-xl
-hover:bg-orange-500
-hover:text-white
-duration-300
-"
->
-🍽 Table Reservation
-</Link>
+
 
 <Link
 to="/contact"
@@ -854,7 +753,7 @@ className="
 px-4
 py-3
 rounded-xl
-hover:bg-orange-500
+hover:bg-[#3D0A0A]
 hover:text-white
 duration-300
 "

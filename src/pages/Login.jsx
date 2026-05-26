@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 import { auth } from "../firebase";
+import logo from "../assets/download.png";
 
 import {
   GoogleAuthProvider,
@@ -43,7 +44,7 @@ export default function LoginPage() {
 
   return (
     
-    <div className="bg-black relative overflow-hidden flex items-center justify-center px-3 sm:px-5 py-8 gradinet-to-br from-red-500  to-black ">
+    <div className="bg-[#492a2a] relative overflow-hidden flex items-center justify-center px-3 sm:px-5 py-8 gradinet-to-br from-red-500  to-black ">
       
       {/* Background Glow */}
       <div className="absolute top-0 left-0 w-72 h-72 bg-white-600/30 blur-[140px] rounded-full bg-red-600 "></div>
@@ -53,6 +54,8 @@ export default function LoginPage() {
       {/* Main Card */}
       <div className=" h-screen flex items-center w-full justify-center ">
 
+<div className="">
+
       <motion.div
 
         initial={{ opacity: 0, y: 40, scale: 0.95 }}
@@ -60,15 +63,16 @@ export default function LoginPage() {
         transition={{ duration: 0.5 }}
         className="
         relative
-        
+        menu-login
         z-10
         w-full
       
-        max-w-[500px]
-        min-h-[620px]
+        max-w-[520px]
+      md:min-h-[600px]
         bg-[#0b0b0b]
         border border-white/10
         rounded-[34px]
+        h-[650px]
 
         px-6
         py-7
@@ -83,37 +87,29 @@ export default function LoginPage() {
         "
       >
         {/* Logo */}
-        <div className="flex items-center justify-center gap-4 mb-10  h-[100px]">
+        <div className=" flex items-center justify-center gap-4 mb-10  h-[100px] ">
           <div
             className="
-            w-16 h-16
-          
-            sm:w-17 sm:h-17
-            rounded-2xl
-            bg-gradient-to-br
-            from-red-600
-            to-white
+            w-12 h-12
+            sm:w-25 sm:h-0
+            rounded-full
             flex items-center justify-center
-            shadow-[0_0_35px_rgba(255,80,0,0.4)]
-            "
+            shadow-[0_0_35px_rgba(255,80,0,0.4)]"
           >
-            <FaUtensils className="text-white text-xl sm:text-3xl" />
+            <img src={logo} className="text-white text-xl sm:text-4xl" />
           </div>
 
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-white">
-              Resto<span className="text-red-500">Bite</span>
-            </h1>
+          
 
             <p className="text-gray-300 text-sm sm:text-base mt-1">
-              Premium dining experience
             </p>
           </div>
         </div>
 
         {/* Heading */}
-        <div className="mb-10  h-[100px] flex flex-col items-center justify-center">
-          <h2 className="text-xl sm:text-3xl font-bold text-white leading-tight animate__animated animate__rubberBand">
+        <div className="mb-10  h-[70px] flex flex-col items-center justify-center">
+          <h2 className="text-xl sm:text-3xl font-bold text-[#E8B84B] leading-tight animate__animated animate__rubberBand">
             Welcome back 
           </h2>
 
@@ -131,7 +127,8 @@ export default function LoginPage() {
 onClick={handleGoogleLogin}
   className="
   h-12 sm:h-12
-  w-[200px]
+ md:w-[170px]
+ w-[200px]
   rounded-2xl
   border border-white/10
   bg-white/[0.04]
@@ -152,12 +149,13 @@ onClick={handleGoogleLogin}
   Google
 
 </button>
-
+ <div className="md:w-[200px] flex justify-center  w-full">
           {/* Facebook */}
           <button
             className="
             h-12 sm:h-12
-            w-[200px]
+           md:w-[90%]
+           w-[200px]
             rounded-2xl
             border border-blue-500/30
             bg-blue-600/20
@@ -172,6 +170,7 @@ onClick={handleGoogleLogin}
             <FaFacebookF className="text-lg" />
             Facebook
           </button>
+           </div>
         </div>
 
         {/* Divider */}
@@ -309,10 +308,7 @@ onClick={handleGoogleLogin}
             
             h-12 sm:h-13
             rounded-2xl
-            bg-gradient-to-r
-            from-red-500
-            to-white
-            text-gray-700
+          bg-[#B87820]
             font-bold
             text-lg sm:text-2xl
             mt-2
@@ -331,18 +327,18 @@ onClick={handleGoogleLogin}
           <p className="text-gray-500 text-sm sm:text-lg">
             New to RestoBite?{" "}
 
-         <button className="gradient- text-white w-[180px] rounded-full transition transform duration-300 hover:scale-105">
+         <button className="gradient- text-white w-[150px] rounded-full transition transform duration-300 hover:scale-105 ">
 
            <Link
 to="/create-account"
 className="
-
-
+font-bold
+text-sm
 cursor-pointer
 
 "
 >
-  Create New Account
+   Create New Account
 </Link>
 </button>
           </p>
@@ -365,7 +361,9 @@ cursor-pointer
           Forget Password
          </button>
         </div>
+      
       </motion.div>
+      </div>
        </div>
     </div>
   );

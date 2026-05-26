@@ -1,9 +1,10 @@
 import SpinWheel from "../components/SpinWheel";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-
+import { useNavigate } from "react-router-dom";
 
  export default function OffersSection() {
+  const navigate = useNavigate();
   const offers = [
     {
       id: 1,
@@ -29,7 +30,7 @@ import Footer from "../components/Footer";
   ];
 
   return (
-    <section className="w-full bg-black text-white py-16 px-4 md:px-10 overflow-hidden">
+    <section className="w-full bg-[#3D0A0A] text-[#F5EDD6] py-16 px-4 md:px-10 overflow-hidden">
         <Navbar />
       {/* HEADING */}
 
@@ -126,6 +127,9 @@ import Footer from "../components/Footer";
         ))}
       </div>
       </div>
+      <div className="h-[20px]">
+
+      </div>
 
       <div>
           <SpinWheel />
@@ -156,9 +160,24 @@ import Footer from "../components/Footer";
             exciting discounts every day.
           </p>
 
-          <button className="mt-8 px-8 py-4 rounded-2xl bg-orange-500 hover:bg-orange-600 duration-300 font-bold text-lg shadow-xl w-[100px]">
-            Order Now
-          </button>
+          <button
+  onClick={() => navigate("/menu")}
+  className="
+  mt-8
+  px-8
+  py-4
+  rounded-2xl
+  bg-[#6B1A1A]
+  hover:bg-orange-600
+  duration-300
+  font-bold
+  text-lg
+  shadow-xl
+  w-[140px]
+  "
+>
+  Order Now
+</button>
         </div>
       </div>
       </div>

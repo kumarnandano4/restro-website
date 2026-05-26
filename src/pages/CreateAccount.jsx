@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-
 import {
   FaGoogle,
   FaFacebookF,
@@ -11,6 +10,7 @@ import {
   FaEye,
   FaEyeSlash,
 } from "react-icons/fa";
+import logo from "../assets/download.png";
 
 import { Link } from "react-router-dom";
 
@@ -24,9 +24,9 @@ const CreateAccount = () => {
 
     <div
       className="
-      
+      menu-login
       min-h-screen
-      bg-black
+      bg-[#3D0A0A]
       relative
       overflow-hidden
       flex
@@ -78,7 +78,7 @@ const CreateAccount = () => {
         className="
         relative
         z-10
-        w-full
+        w-[560px]
         max-w-[500px]
         bg-[#0b0b0b]
         border
@@ -97,36 +97,20 @@ const CreateAccount = () => {
 
           <div
             className="
-            w-16
-            h-16
-            rounded-2xl
-            bg-gradient-to-br
-            from-red-500
-            to-white
+            w-27
+            h-25
+            rounded-full
+           
             flex
             items-center
             justify-center
-            shadow-[0_0_35px_rgba(255,80,0,0.5)]
-            floating-animation
+          
             "
           >
-            <FaUtensils className="text-white text-2xl" />
+       <img src={logo} className="text-white text-xl sm:text-4xl" />
           </div>
 
-          <div>
-
-            <h1 className="text-3xl font-bold text-white">
-              Resto
-              <span className="text-red-500">
-                Bite
-              </span>
-            </h1>
-
-            <p className="text-gray-400 text-sm mt-1">
-              Create your food account
-            </p>
-
-          </div>
+         
 
         </div>
 
@@ -139,7 +123,7 @@ const CreateAccount = () => {
             text-3xl
             sm:text-4xl
             font-bold
-            text-white
+            text-[#B87820]
             mb-3
             "
           >
@@ -204,6 +188,7 @@ const CreateAccount = () => {
                 placeholder="Enter your full name"
                 className="
                 w-[95%]
+                placeholder:pl-4
                 h-14 
                 bg-amber-500
                 rounded-2xl
@@ -257,6 +242,7 @@ const CreateAccount = () => {
                 className="
                w-[95%]
                 h-14
+                placeholder:pl-4
                 rounded-2xl
                 bg-white/[0.04]
                 border
@@ -290,6 +276,7 @@ const CreateAccount = () => {
               w-[150px]
               block
               uppercase
+            
               "
             >
               Phone Number
@@ -304,7 +291,7 @@ const CreateAccount = () => {
                 type="text"
                 placeholder="+91 9876543210"
                 className="
-
+placeholder:pl-4
                 w-[95%]
                 h-14
                 rounded-2xl
@@ -358,6 +345,7 @@ const CreateAccount = () => {
                 className="
                 w-[95%]
                 h-14
+                placeholder:pl-4
                 rounded-2xl
                 bg-white/[0.04]
                 border
@@ -431,13 +419,11 @@ const CreateAccount = () => {
             whileTap={{ scale: 0.98 }}
 
             className="
+            
             w-[60%]
             h-10
             rounded-2xl
-            bg-gradient-to-r
-            from-red-500
-            to-white
-            text-gray-800
+           bg-[#B87820]
             text-lg
             font-bold
             shadow-[0_0_40px_rgba(255,80,0,0.35)]

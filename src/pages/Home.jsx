@@ -29,7 +29,7 @@ item.name.toLowerCase().includes(
   search.length === 0 && <Hero />
 }
 
-      <div className="px-4 md:px-10 py-10">
+      <div className="px-4 md:px-10 py-10 bg-[#3D0A0A]">
 
 <div className=" h-[70px] flex items-center justify-center 
  
@@ -41,9 +41,7 @@ item.name.toLowerCase().includes(
         font-bold
         mb-10
         text-center
-      bg-gradient-to-r
-      from-green-500
-      to-red-500 rounded-lg
+      menu-heading
       w-[300px]"
         >
           Popular Food
@@ -54,12 +52,12 @@ item.name.toLowerCase().includes(
 
         <div className="
        
-        w-[95%]
+        w-[]
         
 grid
 grid-cols-1
 sm:grid-cols-2
-lg:grid-cols-3
+lg:grid-cols-4
 gap-6
 
 
@@ -83,9 +81,10 @@ gap-6
         </div>
           </div>
 
+<div className=" h-[20px]"></div>
       </div>
-
-      <Footer />
+      <Footer  />
+      
 
     </div>
 

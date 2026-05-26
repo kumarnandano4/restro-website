@@ -2,7 +2,6 @@
 import { color } from "framer-motion";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-
 import React, { useEffect, useRef, useState } from "react";
 
 const useInView = (threshold = 0.15) => {
@@ -48,7 +47,7 @@ const About = () => {
 
     <Navbar />
 
-    <div style={{ fontFamily: "'Playfair Display', Georgia, serif", background: "#0a0a0a", color: "#fff", overflowX: "hidden" }}>
+    <div style={{ fontFamily: "'Playfair Display', Georgia, serif", background: "#3D0A0A", color: "#E8B84B", overflowX: "hidden" }}>
 
       {/* GOOGLE FONT */}
       <style>{`
@@ -59,21 +58,21 @@ const About = () => {
         .tf-btn-primary {
           display: inline-flex; align-items: center; justify-content: center;
           padding: 14px 36px; border-radius: 50px;
-          background: linear-gradient(135deg, #f97316, #dc2626);
+       background: linear-gradient(135deg, #B87820, #C9922A, #E8B84B);
           color: #fff; font-family: 'DM Sans', sans-serif;
           font-size: 15px; font-weight: 600; letter-spacing: 0.5px;
           border: none; cursor: pointer;
           transition: transform 0.2s, box-shadow 0.2s;
           text-decoration: none;
         }
-        .tf-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(249,115,22,0.4); }
+        .tf-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(200,130,20,0.6);; }
         .tf-btn-primary:active { transform: scale(0.97); }
 
         .tf-btn-outline {
           display: inline-flex; align-items: center; justify-content: center;
           padding: 13px 36px; border-radius: 50px;
-          background: transparent; color: #f97316;
-          border: 1.5px solid #f97316;
+          background: transparent; color:  #C9922A;
+         border: 1.5px solid #C9922A;
           font-family: 'DM Sans', sans-serif;
           font-size: 15px; font-weight: 600; letter-spacing: 0.5px;
           cursor: pointer; transition: all 0.25s;
@@ -162,13 +161,13 @@ const About = () => {
       `}</style>
 
       {/* ── HERO SECTION ── */}
-      <section style={{
+      <section className="menu-login" style={{
         position: "relative", minHeight: "100vh",
         display: "flex", alignItems: "center", justifyContent: "center",
         padding: "40px 24px",
       }}>
         {/* BG IMAGE */}
-        <div style={{
+        <div className="menu-login" style={{
           position: "absolute", inset: 0,
           backgroundImage: "url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1600&auto=format&fit=crop')",
           backgroundSize: "cover", backgroundPosition: "center",
@@ -206,7 +205,7 @@ const About = () => {
               marginBottom: 20,
             }}
           >
-            <span style={{ width: 32, height: 1.5, background: "#f97316", display: "inline-block" }} />
+            <span className="menu-login" style={{ width: 32, height: 1.5, background: "#f97316", display: "inline-block" }} />
             Welcome To Tandoori Flames
             <span style={{ width: 32, height: 1.5, background: "#f97316", display: "inline-block" }} />
           </div>
@@ -409,7 +408,7 @@ const About = () => {
       {/* ── FEATURES SECTION ── */}
       <section style={{
         padding: "80px 24px 120px",
-        background: "#080808",
+        background: "#3D0A0A",
         borderTop: "1px solid #141414",
         borderBottom: "1px solid #141414",
       }}>
